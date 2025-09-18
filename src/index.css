@@ -26,9 +26,14 @@ a:hover {
 html, body {
   height: 100%;
   width: 100%;
-  overflow: hidden; /* Prevent scrolling */
+  overflow: auto;
 }
 
+@media (min-width: 1024px) {
+  html, body {
+    overflow: hidden;
+  }
+}
 body {
   display: flex;
   justify-content: center;
