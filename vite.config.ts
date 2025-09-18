@@ -1,3 +1,4 @@
+
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
@@ -10,18 +11,19 @@ export default defineConfig({
     watch: {
       usePolling: true,
     },
-    static: {
-      directory: 'public',
-      serveDirectory: true
-    }
   },
   build: {
     assetsDir: 'assets',
   },
-  publicDir: 'public',
+  publicDir: 'public', // this is enough for serving static files
   resolve: {
     alias: {
       '@': resolve(__dirname, './src')
     }
   }
 })
+
+
+
+
+

@@ -1,6 +1,4 @@
-import { FC, Fragment } from 'react';
-import React from 'react';
-
+import { FC } from 'react';
 
 interface GameInfoProps {
   status: string;
@@ -15,11 +13,7 @@ interface GameInfoProps {
 
 const GameInfo: FC<GameInfoProps> = ({ 
   status, 
-  moveHistory, 
-  capturedPieces, 
   onNewGame, 
-  onUndoMove, 
-  canUndo,
   gameStarted,
   currentPlayer
 }) => {

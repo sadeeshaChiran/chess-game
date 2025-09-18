@@ -4,7 +4,6 @@ import Chessboard from './components/Chessboard';
 import GameInfo from './components/GameInfo';
 import { Chess } from 'chess.js/dist/esm/chess';
 import { initializePieces } from './utils/initPieces';
-import React from 'react';
 
 function App() {
   const [game, setGame] = useState<Chess>(new Chess());
