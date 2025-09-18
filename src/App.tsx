@@ -4,6 +4,7 @@ import Chessboard from './components/Chessboard';
 import GameInfo from './components/GameInfo';
 import { Chess } from 'chess.js/dist/esm/chess';
 import { initializePieces } from './utils/initPieces';
+import React from 'react';
 
 function App() {
   const [game, setGame] = useState<Chess>(new Chess());
@@ -13,9 +14,9 @@ function App() {
   const [moveHistory, setMoveHistory] = useState<any[]>([]);
   const [status, setStatus] = useState('Click "New Game" to start playing');
   const [promotionSquare, setPromotionSquare] = useState<string | null>(null);
-  const [pendingMove, setPendingMove] = useState<{from: string, to: string} | null>(null);
+  const [pendingMove, setPendingMove] = useState<{ from: string, to: string } | null>(null);
   const [capturedPieces, setCapturedPieces] = useState<{ w: string[], b: string[] }>({ w: [], b: [] });
-  const [lastMove, setLastMove] = useState<{from: string, to: string} | null>(null);
+  const [lastMove, setLastMove] = useState<{ from: string, to: string } | null>(null);
   const [currentPlayer, setCurrentPlayer] = useState<'w' | 'b'>('w');
   const [piecesLoaded, setPiecesLoaded] = useState(false);
 
@@ -32,7 +33,7 @@ function App() {
   const updateGameState = () => {
     // Update current player
     setCurrentPlayer(game.turn() as 'w' | 'b');
-    
+
     // Update game status
     let statusText = '';
     if (!gameStarted) {
@@ -50,11 +51,11 @@ function App() {
       statusText = `${game.turn() === 'w' ? 'White' : 'Black'} to move`;
     }
     setStatus(statusText);
-    
+
     // Update move history
     const history = game.history({ verbose: true });
     setMoveHistory(history);
-    
+
     // Set last move for highlighting
     if (history.length > 0) {
       const lastMoveDetail = history[history.length - 1];
@@ -65,19 +66,8 @@ function App() {
     } else {
       setLastMove(null);
     }
-    
-    // Update captured pieces
-    const captured = { w: [], b: [] };
-    history.forEach(move => {
-      if (move.captured) {
-        if (move.color === 'w') {
-          captured.b.push(move.captured);
-        } else {
-          captured.w.push(move.captured);
-        }
-      }
-    });
-    setCapturedPieces(captured);
+
+
   };
 
   const handleSquareClick = (square: string) => {
@@ -104,17 +94,17 @@ function App() {
           makeMove(selectedSquare, square);
         }
       }
-      
+
       // Reset selection
       setSelectedSquare(null);
       setValidMoves([]);
-    } 
+    }
     // Select a piece
     else {
       const piece = game.get(square);
       if (piece && piece.color === game.turn()) {
         setSelectedSquare(square);
-        
+
         // Get valid moves for this piece
         const moves = game.moves({
           square,
@@ -129,11 +119,11 @@ function App() {
     try {
       const moveDetails = { from, to, promotion };
       game.move(moveDetails);
-      
+
       // Create a new Chess instance to properly update state
       const newGame = new Chess(game.fen());
       setGame(newGame);
-      
+
       // Update lastMove for highlighting
       setLastMove({ from, to });
     } catch (e) {
@@ -165,7 +155,7 @@ function App() {
 
   const handleUndoMove = () => {
     if (!gameStarted) return;
-    
+
     const moveUndone = game.undo();
     if (moveUndone) {
       // Create a new Chess instance to properly update state
@@ -177,7 +167,7 @@ function App() {
   return (
     <div className="chess-game">
       <h1>Chess Game</h1>
-      
+
       {!piecesLoaded ? (
         <div className="loading-screen">
           <div className="loading-spinner"></div>
@@ -187,44 +177,22 @@ function App() {
         <div className="game-container">
           <div className="board-container">
             {currentPlayer === 'b' && gameStarted && (
-              <div className="player-info white-player">
-                <div className="player-name">White</div>
-                <div className="captured-pieces-row">
-                  {capturedPieces.b.map((type, i) => (
-                    <div 
-                      key={`b-${type}-${i}`}
-                      className="captured-piece-small"
-                      style={{ backgroundImage: `url(/pieces/w${type}.svg)` }}
-                    />
-                  ))}
-                </div>
-              </div>
+              <div className="player-info white-player"></div>
             )}
-            
-            <Chessboard 
+
+            <Chessboard
               position={game.fen()}
               selectedSquare={selectedSquare}
               validMoves={validMoves}
               lastMove={lastMove}
               onSquareClick={handleSquareClick}
             />
-            
+
             {currentPlayer === 'w' && gameStarted && (
-              <div className="player-info black-player">
-                <div className="player-name">Black</div>
-                <div className="captured-pieces-row">
-                  {capturedPieces.w.map((type, i) => (
-                    <div 
-                      key={`w-${type}-${i}`}
-                      className="captured-piece-small"
-                      style={{ backgroundImage: `url(/pieces/b${type}.svg)` }}
-                    />
-                  ))}
-                </div>
-              </div>
+              <div className="player-info black-player"> </div>
             )}
           </div>
-          
+
           <GameInfo
             status={status}
             moveHistory={moveHistory}
@@ -242,10 +210,10 @@ function App() {
         <div className="promotion-modal">
           <div className="promotion-options">
             {['q', 'r', 'n', 'b'].map(piece => (
-              <div 
+              <div
                 key={piece}
                 className="promotion-piece"
-                style={{ 
+                style={{
                   backgroundImage: `url(/pieces/${game.turn()}${piece}.svg)`
                 }}
                 onClick={() => handlePromotion(piece)}
